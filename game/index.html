@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a timed maze run</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage-panel">
+    <header id="titlebar">
+      <div>
+        <h1>🏮 Lantern Labyrinth</h1>
+        <p id="tagline">Find the brass key, open the gate, reach the glowing exit.</p>
+      </div>
+      <div id="level-badge">Level <strong id="hud-level">1</strong> · <span id="hud-difficulty">Meadow</span></div>
+    </header>
+    <div id="canvas-wrap">
+      <canvas id="maze-canvas" width="780" height="600" aria-label="The maze. Use arrow keys or WASD to move, or click a corridor to walk there."></canvas>
+      <div id="win-overlay" hidden>
+        <div id="win-card">
+          <h2>✦ You found the way out!</h2>
+          <p id="win-stats"></p>
+          <p id="win-stars" aria-label="Star rating"></p>
+          <button id="next-level-button" type="button">Next labyrinth →</button>
+        </div>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <footer id="controls-bar">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows — move</span>
+      <span>🖱 Click a corridor — walk there</span>
+      <span><kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>N</kbd> new maze</span>
+    </footer>
+  </section>
+
+  <aside id="side-panel">
+    <section id="run-card" aria-label="Run statistics">
+      <h2>◷ This run</h2>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-label">TIME</span><strong id="hud-time">0:00.0</strong></div>
+        <div class="stat"><span class="stat-label">STEPS</span><strong id="hud-steps">0</strong></div>
+        <div class="stat"><span class="stat-label">GEMS ◆</span><strong id="hud-gems">0 / 5</strong></div>
+        <div class="stat"><span class="stat-label">EXPLORED</span><strong id="hud-explored">0%</strong></div>
+      </div>
+      <div id="objective-box">
+        <span id="objective-icon">⚿</span>
+        <span id="objective-text">Objective: find the brass key</span>
+      </div>
+      <div id="compass-row">
+        <span id="compass-arrow">➤</span>
+        <span id="compass-text">Exit is somewhere in the dark…</span>
+      </div>
+    </section>
+
+    <section id="map-card" aria-label="Explored map">
+      <h2>▦ Map — fills as you explore</h2>
+      <canvas id="minimap-canvas" width="300" height="164"></canvas>
+      <p class="legend"><span class="dot dot-you"></span> you &nbsp;<span class="dot dot-key"></span> key &nbsp;<span class="dot dot-exit"></span> exit &nbsp;<span class="dot dot-gem"></span> gem</p>
+    </section>
+
+    <section id="tools-card" aria-label="Tools and difficulty">
+      <h2>✦ Tools</h2>
+      <div class="button-row">
+        <button id="hint-button" type="button">💡 Hint (<span id="hud-hints">3</span>)</button>
+        <button id="chalk-button" type="button" aria-pressed="true">✏️ Chalk trail</button>
+        <button id="sound-button" type="button" aria-pressed="true">🔊 Sound</button>
+      </div>
+      <div class="button-row" id="difficulty-row" role="group" aria-label="Difficulty">
+        <button type="button" data-difficulty="meadow" class="difficulty selected">🌿 Meadow 15×11</button>
+        <button type="button" data-difficulty="grove" class="difficulty">🌲 Grove 21×15</button>
+        <button type="button" data-difficulty="deep" class="difficulty">🌌 Deep 27×19</button>
+      </div>
+      <div class="button-row">
+        <button id="new-maze-button" type="button">🎲 New maze</button>
+        <button id="restart-button" type="button">↺ Restart run</button>
+      </div>
+      <p id="seed-line">Seed <span id="hud-seed">—</span> · Best <span id="hud-best">—</span></p>
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
